@@ -20,6 +20,8 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from shop import CATALOG, ShopperAnalytics, normalize_event
+# AI-assisted code: reads the Stream Analytics blob outputs.
+from stream_outputs import stream_analytics_snapshot
 
 app = Flask(__name__)
 CORS(app)
@@ -248,6 +250,16 @@ def get_events():
         result = _analytics.snapshot(limit, request.args.get("user_id"))
         result["consumer"] = dict(_consumer_status)
     return jsonify(result), 200
+
+
+# AI-assisted code: traffic windows and spike alerts from Stream Analytics.
+@app.route("/api/stream-analytics", methods=["GET"])
+def get_stream_analytics():
+    """Return 10-second traffic windows and spike alerts read from Blob Storage.
+
+    Each output reports its own error, so one failing path does not hide the other.
+    """
+    return jsonify(stream_analytics_snapshot()), 200
 
 
 @app.route("/health", methods=["GET"])

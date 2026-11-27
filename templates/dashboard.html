@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  AI DISCLOSURE: This page contains code written with the help of an AI
+  assistant (Claude, by Anthropic). Each AI-assisted section is marked with an
+  "AI-assisted code" comment.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -185,6 +190,62 @@
           </div>
         </section>
       </div>
+      <!-- AI-assisted code: Stream Analytics traffic windows and spike alerts,
+           read from Azure Blob Storage. -->
+      <section class="stream-section" aria-labelledby="stream-title">
+        <div class="stream-heading">
+          <div>
+            <p class="eyebrow">AZURE STREAM ANALYTICS</p>
+            <h2 id="stream-title">Traffic in 10-second windows</h2>
+          </div>
+          <span class="refresh-note"
+            >Refreshes every 10 seconds<span id="stream-refresh"
+              >Waiting for first refresh</span
+            ></span
+          >
+        </div>
+        <div class="stream-layout">
+          <section class="panel" aria-labelledby="traffic-title">
+            <div class="panel-heading">
+              <h2 id="traffic-title">Activity by device</h2>
+              <span class="pill neutral" id="traffic-count">—</span>
+            </div>
+            <p class="panel-note">
+              Events per fixed 10-second window · from
+              <code>traffic/{date}/{time}</code>
+            </p>
+            <div class="legend" id="traffic-legend"></div>
+            <div id="traffic-chart" class="traffic-chart">
+              <p class="empty">Waiting for Stream Analytics output…</p>
+            </div>
+            <details class="table-view">
+              <summary>Show as table</summary>
+              <div class="table-scroll">
+                <table>
+                  <caption class="sr-only">
+                    Events per 10-second window by device type
+                  </caption>
+                  <thead id="traffic-table-head"></thead>
+                  <tbody id="traffic-table-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+          <section class="panel spikes-panel" aria-labelledby="spikes-title">
+            <div class="panel-heading">
+              <h2 id="spikes-title">Traffic spikes</h2>
+              <span class="pill gold" id="spike-count">—</span>
+            </div>
+            <p class="panel-note">
+              Windows that crossed the alert threshold · from
+              <code>alerts/{date}/{time}</code>
+            </p>
+            <div id="spikes" class="spike-list">
+              <p class="empty">Waiting for Stream Analytics output…</p>
+            </div>
+          </section>
+        </div>
+      </section>
       <footer>
         ShopStream · CST8916 Week 10
         <span
