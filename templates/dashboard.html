@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopStream · Live analytics</title>
+    <link rel="stylesheet" href="/static/dashboard.css" />
+    <script src="/static/dashboard.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        >ShopStream<span>.</span> <small>ANALYTICS</small></a
+      >
+      <div class="topbar-right">
+        <span class="consumer-badge" id="consumer-badge"
+          ><i></i><span id="consumer-label">CHECKING CONSUMER</span></span
+        ><a href="/">Visit store ↗</a>
+      </div>
+    </header>
+    <main class="dashboard">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">FROM CLICK TO CUSTOMER INSIGHT</p>
+          <h1>Your store, in the moment.</h1>
+          <p class="subtitle">
+            Follow the shopping journey as events arrive from Azure Event Hubs.
+          </p>
+        </div>
+        <div class="refresh-note">
+          <span class="live-dot"></span> Refreshes every 2 seconds<span
+            id="last-refresh"
+            >Waiting for first refresh</span
+          >
+        </div>
+      </div>
+      <p
+        class="consumer-message"
+        id="consumer-message"
+        role="status"
+        aria-live="polite"
+      >
+        Checking Event Hubs consumer status…
+      </p>
+      <p class="stale-message" id="stale-message" role="alert" hidden>
+        Unable to refresh. Displayed activity may be out of date; retrying
+        automatically.
+      </p>
+      <section class="kpi-row" aria-label="Recent event metrics">
+        <article class="kpi">
+          <span>Recent events</span><strong id="kpi-total">—</strong
+          ><small
+            >Latest 50 · <span class="metric-scope">all shoppers</span></small
+          >
+        </article>
+        <article class="kpi">
+          <span>Page views</span><strong id="kpi-views">—</strong
+          ><small>In the recent event window</small>
+        </article>
+        <article class="kpi">
+          <span>Add to cart</span><strong id="kpi-cart">—</strong
+          ><small>In the recent event window</small>
+        </article>
+        <article class="kpi">
+          <span>Purchases</span><strong id="kpi-purchase">—</strong
+          ><small>In the recent event window</small>
+        </article>
+        <article class="kpi">
+          <span>Active shoppers <em>GLOBAL</em></span
+          ><strong id="kpi-active">—</strong
+          ><small>Tracked activity in the last 5 minutes</small>
+        </article>
+        <article class="kpi highlight">
+          <span>High-value checkouts <em>GLOBAL</em></span
+          ><strong id="kpi-high-value">—</strong
+          ><small>Active checkouts above CAD $1,000</small>
+        </article>
+      </section>
+      <section class="panel opportunity">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">A SIGNAL WORTH WATCHING</p>
+            <h2>High-value shoppers at checkout</h2>
+          </div>
+          <span class="pill gold">LIVE OPPORTUNITIES</span>
+        </div>
+        <p class="panel-note">
+          Cart above CAD $1,000 · reviewing checkout · active in the last 5
+          minutes. Completed orders clear this flag.
+        </p>
+        <div id="opportunities" class="opportunity-list">
+          <p class="empty">Waiting for shoppers to reach checkout.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading shopper-heading">
+          <div>
+            <h2>Shopper activity</h2>
+            <p class="panel-note">
+              One browser, one shopper. Select a shopper to inspect their
+              journey.
+            </p>
+          </div>
+          <div class="filter">
+            <label for="user-filter">Filter by shopper</label
+            ><select id="user-filter">
+              <option value="">All shoppers</option></select
+            ><button type="button" id="clear-filter" class="text-button" hidden>
+              Clear
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Observed shoppers and their current shopping state
+            </caption>
+            <thead>
+              <tr>
+                <th>Shopper</th>
+                <th>Current cart</th>
+                <th>Stage</th>
+                <th>Last activity</th>
+                <th>Observed orders</th>
+                <th>Observed spend</th>
+              </tr>
+            </thead>
+            <tbody id="shopper-rows">
+              <tr>
+                <td colspan="6" class="empty">Waiting for shopper activity…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Cart state and spending survive the recent-event window. Observed
+          spending is rebuilt from retained events on restart.
+        </p>
+      </section>
+      <section
+        class="panel selected-panel"
+        id="selected-panel"
+        hidden
+        aria-labelledby="selected-title"
+      >
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SHOPPER DETAIL</p>
+            <h2 id="selected-title"></h2>
+          </div>
+          <span id="selected-stage" class="pill"></span>
+        </div>
+        <div class="selected-layout">
+          <div>
+            <h3>Current cart</h3>
+            <div id="selected-cart"></div>
+          </div>
+          <div class="selected-stats">
+            <div>
+              <span>Observed orders</span><strong id="selected-orders"></strong>
+            </div>
+            <div>
+              <span>Observed spend <small>CAD</small></span
+              ><strong id="selected-spend"></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="activity-layout">
+        <section class="panel breakdown">
+          <div class="panel-heading"><h2>Events by type</h2></div>
+          <p class="panel-note metric-scope">all shoppers</p>
+          <div id="bar-chart"><p class="empty">Waiting for events…</p></div>
+        </section>
+        <section class="panel feed-panel">
+          <div class="panel-heading">
+            <h2 id="feed-title">Live event feed</h2>
+            <span class="pill neutral" id="feed-count">LATEST 50</span>
+          </div>
+          <p class="panel-note" id="feed-scope">
+            All shoppers · newest received events first
+          </p>
+          <div id="feed" class="feed">
+            <p class="empty">Waiting for events from Azure Event Hubs…</p>
+          </div>
+        </section>
+      </div>
+      <footer>
+        ShopStream · CST8916 Week 10
+        <span
+          >Browser → Flask producer → Event Hubs → Consumer → Dashboard</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
