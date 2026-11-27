@@ -92,7 +92,7 @@ def client_info(user_agent):
     else:
         device = "unknown"
     fallback = lambda name: "unknown" if name == "Other" else name
-    return {"device_type": device, "os": fallback(ua.os.family),
+    return {"deviceType": device, "os": fallback(ua.os.family),
             "browser": fallback(ua.browser.family)}
 
 # AI-assisted code: added the user_agent parameter to normalize_event().
@@ -112,7 +112,7 @@ def normalize_event(payload, now=None, user_agent=""):
              "user_id": payload.get("user_id", "anonymous"),
              "session_id": payload.get("session_id"),
              "timestamp": (now or utc_now()).isoformat()}
-    # AI-assisted code: add device_type, os and browser to every event.
+    # AI-assisted code: add deviceType, os and browser to every event.
     event.update(client_info(user_agent))
     if "schema_version" not in payload:
         if event_type not in LEGACY_TYPES or "cart_items" in payload:
