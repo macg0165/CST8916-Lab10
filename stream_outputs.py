@@ -150,7 +150,7 @@ def summarize_traffic(records):
         end, count = _parse_time(_field(row, "windowEnd")), _count(_field(row, "eventCount"))
         if end is None or count is None:
             continue
-        device = str(_field(row, "deviceType") or "unknown").strip().lower() or "unknown"
+        device = str(_field(row, "device_type") or "unknown").strip().lower() or "unknown"
         # Stream Analytics can deliver a row twice; one row per window and device.
         windows.setdefault(end, {})[device] = count
     latest = sorted(windows)[-MAX_TRAFFIC_WINDOWS:]
